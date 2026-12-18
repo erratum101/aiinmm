@@ -1,0 +1,9 @@
+﻿numpy
+opencv-python
+scipy
+torch
+torchvision
+pandas
+ultralytics
+onnx
+onnxruntime

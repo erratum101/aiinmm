@@ -1,0 +1,12 @@
+﻿__pycache__/
+*.pyc
+data/
+*.pt
+*.onnx
+*.engine
+runs/
+*.log
+.ipynb_checkpoints/
+PR4/coco128.zip
+PR4/samples/
+PR4/samples_labels/
