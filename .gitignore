@@ -10,3 +10,8 @@ runs/
 PR4/coco128.zip
 PR4/samples/
 PR4/samples_labels/
+
+# Local optimization environment
+PR4/.venv_opt/
+
+PR4/PR4_submission.zip
