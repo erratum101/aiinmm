@@ -4,14 +4,15 @@ from pathlib import Path
 from PIL import Image, ImageTk
 import argparse
 
+base=Path(__file__).resolve().parent/'custom'
 parser=argparse.ArgumentParser()
-parser.add_argument('--images',default='images')
+parser.add_argument('--images',default=str(base/'images'))
 args=parser.parse_args()
 files=sorted(p for p in Path(args.images).iterdir() if p.suffix.lower() in ('.jpg','.jpeg','.png'))
 if not files: raise SystemExit('No images')
-classes=Path('classes.txt').read_text(encoding='utf8').splitlines()
-pre=Path('labels_pre')
-review=Path('labels_reviewed'); review.mkdir(exist_ok=True)
+classes=(base/'classes.txt').read_text(encoding='utf8').splitlines()
+pre=base/'labels_pre'
+review=base/'labels_reviewed'; review.mkdir(exist_ok=True)
 root=tk.Tk()
 root.title('ПР4 — проверка разметки')
 root.geometry('1100x780')
