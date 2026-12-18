@@ -1,0 +1,4 @@
+scratch before letters 0.03091346153846154 digits with original head 0.2035
+scratch after letters 0.9134615384615384 digits with original head 0.3202
+finetune before letters 0.027019230769230768 digits with original head 0.9848
+finetune after letters 0.9159134615384615 digits with original head 0.9676

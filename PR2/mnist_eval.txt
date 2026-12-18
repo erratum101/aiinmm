@@ -1,0 +1,2 @@
+MNIST test accuracy 0.9848
+parameters 12870

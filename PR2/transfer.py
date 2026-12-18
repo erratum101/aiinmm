@@ -1,4 +1,4 @@
-﻿import copy
+import copy
 import torch
 from torch import nn
 from torchvision import datasets,transforms
@@ -6,8 +6,19 @@ from torch.utils.data import DataLoader
 from train import model,accuracy
 device='cuda' if torch.cuda.is_available() else 'cpu'
 tf=transforms.Compose([transforms.ToTensor(),transforms.Lambda(lambda x:x.transpose(1,2))])
-letters=datasets.EMNIST('data',split='letters',train=True,download=True,transform=tf,target_transform=lambda y:y-1)
-test=datasets.EMNIST('data',split='letters',train=False,download=True,transform=tf,target_transform=lambda y:y-1)
+from pathlib import Path
+import gzip, numpy as np
+from torch.utils.data import TensorDataset
+def load_letters(split):
+    root=Path('data/letters')
+    with gzip.open(root/f'emnist-letters-{split}-images-idx3-ubyte.gz','rb') as f:
+        raw=f.read()
+    x=np.frombuffer(raw, dtype=np.uint8, offset=16).reshape(-1,28,28).copy()
+    with gzip.open(root/f'emnist-letters-{split}-labels-idx1-ubyte.gz','rb') as f:
+        y=np.frombuffer(f.read(),dtype=np.uint8,offset=8).astype(np.int64)-1
+    return TensorDataset(torch.from_numpy(x).unsqueeze(1).transpose(2,3).float()/255,torch.from_numpy(y))
+letters=load_letters('train')
+test=load_letters('test')
 digits=datasets.MNIST('data',train=False,download=True,transform=transforms.ToTensor())
 lt=DataLoader(test,batch_size=256)
 dt=DataLoader(digits,batch_size=256)
@@ -32,3 +43,4 @@ for mode in ['scratch','finetune']:
             opt.step()
     print(mode,'after letters',accuracy(net,lt,device),'digits with original head',digit_accuracy())
     torch.save(net.state_dict(),mode+'.pt')
+
